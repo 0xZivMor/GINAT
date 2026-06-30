@@ -1,0 +1,25 @@
+defaults:
+  - _self_
+  - /data
+  - /model
+  - task: graph
+
+hf_cache_dir: /gfs/shared/public/hf-models
+datasets_path: /gfs/shared/public/datasets
+
+seed: 0
+cuda_device: 0
+debug: false
+
+eval_vanilla: false
+
+wandb:
+  enabled: true
+  project: "llm4gfm"
+  entity: "insight-gfm"
+  name:
+
+train:
+  save_last: false  # Only save best model to reduce I/O
+  checkpoints_path: "./checkpoints"
+  logs_path: ".lightning_logs"

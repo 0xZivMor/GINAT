@@ -1,0 +1,18 @@
+# @package _global_
+dataset: ogbn-arxiv
+graph_level: false
+
+train:
+  batch_size: 8192  # number of nodes per batch
+  score_key: acc
+  num_steps: 10
+  epochs: 300
+
+model:
+  embed_node_features: "linear"
+
+
+extra_features:
+  llm: "Qwen/Qwen3-4B-Base"
+  prompts_path: "citation_descriptions.json"
+

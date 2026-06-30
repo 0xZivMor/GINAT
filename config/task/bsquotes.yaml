@@ -1,0 +1,22 @@
+# @package _global_
+dataset: bluesky_quotes
+graph_level: false
+
+train:
+  batch_size: 4096  # number of nodes per batch
+  score_key: mae
+  num_steps: 75
+  epochs: 300
+  lr_scheduler_patience: 10
+
+model:
+  embed_node_features: "linear"
+  node_features_channels: 384
+
+extra_features:
+  llm: "Qwen/Qwen3-4B-Base"
+  prompts_path: "bluesky_descriptions.json"
+
+data:
+  node_inductive: true
+

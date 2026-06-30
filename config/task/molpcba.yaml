@@ -1,0 +1,24 @@
+# @package _global_
+dataset: ogbg-molpcba
+graph_level: true
+
+train:
+  batch_size: 512
+  score_key: ap
+  num_steps: 0
+  epochs: 150
+  learning_rate: 1e-5
+  lr_scheduler_patience: 10
+
+model:
+  embed_node_features: molecular
+  embed_edge_features: molecular
+  edge_features_channels: 32
+
+extra_features:
+  llm: "Qwen/Qwen3-4B-Base"
+  prompts_path: "mol_descriptions.json"
+
+data:
+  constant_node_features: false
+

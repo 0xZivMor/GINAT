@@ -1,0 +1,18 @@
+# @package _global_
+dataset: ogbg-molhiv
+graph_level: true
+
+train:
+  batch_size: 512
+  score_key: rocauc
+  epochs: 200
+
+model:
+  embed_node_features: "molecular"
+  num_layers: 3
+  hidden_channels: 512
+
+extra_features:
+  llm: "Qwen/Qwen3-4B-Base"
+  prompts_path: "mol_descriptions.json"
+

@@ -1,0 +1,18 @@
+# @package _global_
+dataset: electronic_circuits_7_vout
+graph_level: true
+
+train:
+  batch_size: 512
+  score_key: rse
+  epochs: 200
+  learning_rate: 1e-4
+  lr_scheduler_patience: 10
+
+model:
+  embed_node_features: linear
+  node_features_channels: 32
+
+extra_features:
+  llm: "Qwen/Qwen3-4B-Base"
+  prompts_path: "ec_descriptions.json"

@@ -1,0 +1,24 @@
+# @package _global_
+dataset: ogbg-ppa
+graph_level: true
+datasets_path: /tmp  # dataset is to large to load from gfs
+
+train:
+  batch_size: 128
+  score_key: acc
+  num_steps: 0
+  epochs: 150
+  learning_rate: 1e-3
+
+model:
+  embed_node_features: "linear"
+  embed_edge_features: "linear"
+  edge_features_channels: 32
+
+extra_features:
+  llm: "Qwen/Qwen3-4B-Base"
+  prompts_path: "ppa_descriptions.json"
+
+data:
+  constant_node_features: true
+

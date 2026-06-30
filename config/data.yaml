@@ -1,0 +1,24 @@
+graph_level: true
+dataset: ???
+
+extra_features:
+  random: false
+  random_dist: null  # set to gaussian or uniform
+  random_batch_size: 60
+  random_length: 15
+  random_channels: 1024
+  normalize: true
+  llm: null
+  prompts_path: null
+  sentence_embedding: false  # if true, mean-pool token embeddings to a single vector per prompt
+  pooling_strategy: mean  # pooling strategy for sentence embeddings: mean or cls
+  embedded_prompts_cache_dir: /gfs/shared/public/datasets/ginat/
+
+data:
+  constant_node_features: false
+  random_node_features: false
+  num_node_classes: null
+  force_reload: false
+  node_inductive: false  # only meaningful for node-level datasets, if true then uses inductive learning on node level (currently supported for graphbench datasets only)
+
+

@@ -1,0 +1,21 @@
+# @package _global_
+dataset: ogbn-arxiv
+graph_level: false
+text_description: "citation network where each node represents a paper and each edge represents a citation"
+
+extra_features:
+  llm: Qwen/Qwen3-4B-Base
+  prompts_path: arxiv_descriptions.json
+
+train:
+  batch_size: 1024
+  score_key: acc
+  num_steps: 100
+  num_batches_per_step: 128  # Set to >1 to enable multi-batch sampling, should be a divisor of batch_size
+  sampler: node  # Options: node, edge, randomwalk
+
+model:
+  num_layers: 3
+  hidden_channels: 256
+  embed_node_features: linear
+  node_features_channels: 128

@@ -1,0 +1,26 @@
+variant: "message-level" 
+
+model:
+  attn_dim: 48
+  attn_heads: 8
+  hidden_channels: 256
+  embed_node_features: null
+  node_features_channels: 32  # dimensionality of embedded node features
+  embed_edge_features: null
+  edge_features_channels: -1  # negative value would raise an exception if edge features are used but not set 
+  strategy: "attn"  # fusion strategy: "attn" (cross-attention), "sum", or "concat"
+  normalization: "layer"
+  num_layers: ???
+  backbone: ???
+  learned_scaler: true
+  scaler_init: 0.1  # initial value of cross attention scaler (learned or fixed)
+
+train:
+  epochs: ??? 
+  weight_decay: 5e-4
+  learning_rate: 1e-4
+  lr_scheduler_patience: 50
+  lr_scheduler_factor: 0.5
+  batch_size: ???
+  score_key: ???
+  num_steps: -1  # Only used by node classification, negative value would raise exception if not set by node task config.

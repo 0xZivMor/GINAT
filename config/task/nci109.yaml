@@ -1,0 +1,22 @@
+# @package _global_
+dataset: nci109
+graph_level: true
+
+train:
+  batch_size: 64
+  score_key: acc
+  epochs: 120
+  learning_rate: 1e-4
+  lr_scheduler_patience: 10
+
+model:
+  embed_node_features: linear
+
+extra_features:
+  llm: "Qwen/Qwen3-4B-Base"
+  prompts_path: "mol_descriptions.json"
+
+data:
+  constant_node_features: false
+  num_node_classes: 38
+
